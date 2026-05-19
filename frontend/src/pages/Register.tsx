@@ -42,7 +42,7 @@ export function Register() {
     <div className="mx-auto max-w-md">
       <Card className="p-8">
         <h1 className="mb-1 text-2xl font-bold">Create your account</h1>
-        <p className="mb-6 text-sm text-slate-500">
+        <p className="mb-6 text-sm text-muted">
           Pick a role to get started.
         </p>
         <form onSubmit={submit} className="space-y-4">
@@ -75,20 +75,22 @@ export function Register() {
               value={form.role}
               onChange={(e) => set("role", e.target.value as Role)}
             >
-              <option value="student">Student — enroll & learn</option>
+              <option value="student">
+                Student: enroll and learn
+              </option>
               <option value="instructor">
-                Instructor — create courses
+                Instructor: create courses
               </option>
             </Select>
           </Field>
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-danger">{error}</p>}
           <Button type="submit" disabled={busy} className="w-full">
             {busy ? "Creating…" : "Sign up"}
           </Button>
         </form>
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-muted">
           Already have an account?{" "}
-          <Link to="/login" className="font-medium text-brand-dark">
+          <Link to="/login" className="font-medium text-brand">
             Log in
           </Link>
         </p>

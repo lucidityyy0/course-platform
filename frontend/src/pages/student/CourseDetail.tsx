@@ -4,6 +4,7 @@ import { api, apiError } from "../../api/client";
 import type { CourseDetail as TCourseDetail } from "../../api/types";
 import { useAuth } from "../../auth/AuthContext";
 import { Badge, Button, Card, Spinner } from "../../components/ui";
+import { CourseIcon } from "../../components/CourseIcon";
 
 export function CourseDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -28,22 +29,26 @@ export function CourseDetail() {
 
   if (isLoading) return <Spinner />;
   if (!course)
-    return <p className="text-center text-slate-400">Course not found.</p>;
+    return <p className="text-center text-faint">Course not found.</p>;
 
   const canEnroll =
     user?.role === "student" && !course.is_enrolled;
 
   return (
     <div className="space-y-6">
-      <Link to="/" className="text-sm text-slate-500 hover:text-brand-dark">
+      <Link to="/" className="text-sm text-muted hover:text-brand">
         ← Back to catalog
       </Link>
 
       <Card className="overflow-hidden">
         <div className="flex flex-col gap-6 p-8 md:flex-row md:items-start">
-          <div className="flex h-28 w-28 flex-none items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-brand-dark text-4xl font-bold text-white">
-            {course.title.slice(0, 1)}
-          </div>
+          <CourseIcon
+            title={course.title}
+            category={course.category?.name}
+            thumbnail={course.thumbnail}
+            className="h-28 w-28 flex-none rounded-xl"
+            iconSize={44}
+          />
           <div className="flex-1 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               {course.category && (
@@ -57,8 +62,8 @@ export function CourseDetail() {
               )}
             </div>
             <h1 className="text-3xl font-bold">{course.title}</h1>
-            <p className="text-slate-600">{course.description}</p>
-            <p className="text-sm text-slate-400">
+            <p className="text-muted">{course.description}</p>
+            <p className="text-sm text-faint">
               By {course.instructor_name} · {course.lessons.length} lessons
               {course.has_final_quiz && " · final exam"}
             </p>
@@ -89,7 +94,7 @@ export function CourseDetail() {
               )}
             </div>
             {enroll.isError && (
-              <p className="text-sm text-red-600">
+              <p className="text-sm text-danger">
                 {apiError(enroll.error)}
               </p>
             )}
@@ -106,7 +111,7 @@ export function CourseDetail() {
               className="flex items-center justify-between p-4"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-500">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-2 text-xs font-semibold text-muted">
                   {i + 1}
                 </span>
                 <span className="font-medium">{lesson.title}</span>
@@ -115,17 +120,17 @@ export function CourseDetail() {
               {course.is_enrolled ? (
                 <Link
                   to={`/learn/${course.slug}/lesson/${lesson.id}`}
-                  className="text-sm font-medium text-brand-dark"
+                  className="text-sm font-medium text-brand"
                 >
                   Open →
                 </Link>
               ) : (
-                <span className="text-xs text-slate-400">Locked</span>
+                <span className="text-xs text-faint">Locked</span>
               )}
             </Card>
           ))}
           {course.lessons.length === 0 && (
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-faint">
               No lessons yet.
             </p>
           )}

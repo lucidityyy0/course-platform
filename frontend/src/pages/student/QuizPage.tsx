@@ -49,7 +49,7 @@ export function QuizPage() {
 
   if (isLoading) return <Spinner />;
   if (!quiz)
-    return <p className="text-center text-slate-400">Quiz not found.</p>;
+    return <p className="text-center text-faint">Quiz not found.</p>;
 
   const usedAttempts = attempts?.length ?? 0;
   const passedBefore = attempts?.some((a) => a.passed) ?? false;
@@ -89,7 +89,7 @@ export function QuizPage() {
           <h1 className="text-2xl font-bold">
             {result.passed ? "Passed!" : "Not passed"}
           </h1>
-          <p className="text-slate-600">
+          <p className="text-muted">
             You scored <strong>{result.score}%</strong> (
             {result.correct}/{result.total} correct). Passing score is{" "}
             {quiz.passing_score}%.
@@ -130,7 +130,7 @@ export function QuizPage() {
       <div>
         <Link
           to={`/courses/${quiz.course_slug}`}
-          className="text-sm text-slate-500 hover:text-brand-dark"
+          className="text-sm text-muted hover:text-brand"
         >
           ← Back to course
         </Link>
@@ -138,7 +138,7 @@ export function QuizPage() {
           <h1 className="text-2xl font-bold">{quiz.title}</h1>
           {quiz.is_final && <Badge tone="amber">Final Exam</Badge>}
         </div>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-muted">
           Pass mark {quiz.passing_score}% ·{" "}
           {quiz.max_attempts == null
             ? "Unlimited attempts"
@@ -147,7 +147,7 @@ export function QuizPage() {
       </div>
 
       {outOfAttempts ? (
-        <Card className="p-8 text-center text-slate-500">
+        <Card className="p-8 text-center text-muted">
           You have used all {quiz.max_attempts} attempts for this quiz.
         </Card>
       ) : (
@@ -165,7 +165,7 @@ export function QuizPage() {
                 <p className="font-medium">
                   {idx + 1}. {q.text}{" "}
                   {multi && (
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-faint">
                       (select all that apply)
                     </span>
                   )}
@@ -180,8 +180,8 @@ export function QuizPage() {
                         key={c.id}
                         className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm transition ${
                           checked
-                            ? "border-brand bg-sky-50"
-                            : "border-slate-200 hover:bg-slate-50"
+                            ? "border-brand bg-brand-soft"
+                            : "border-border hover:bg-surface-2"
                         }`}
                       >
                         <input
@@ -202,7 +202,7 @@ export function QuizPage() {
           })}
 
           {submit.isError && (
-            <p className="text-sm text-red-600">
+            <p className="text-sm text-danger">
               {apiError(submit.error)}
             </p>
           )}

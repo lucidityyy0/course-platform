@@ -42,7 +42,7 @@ export function Login() {
     <div className="mx-auto max-w-md">
       <Card className="p-8">
         <h1 className="mb-1 text-2xl font-bold">Welcome back</h1>
-        <p className="mb-6 text-sm text-slate-500">
+        <p className="mb-6 text-sm text-muted">
           Log in to continue learning.
         </p>
         <form onSubmit={submit} className="space-y-4">
@@ -63,19 +63,19 @@ export function Login() {
               onChange={(e) => setPassword(e.target.value)}
             />
           </Field>
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-danger">{error}</p>}
           <Button type="submit" disabled={busy} className="w-full">
             {busy ? "Signing in…" : "Log in"}
           </Button>
         </form>
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-muted">
           No account?{" "}
-          <Link to="/register" className="font-medium text-brand-dark">
+          <Link to="/register" className="font-medium text-brand">
             Sign up
           </Link>
         </p>
-        <div className="mt-6 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
-          <p className="font-medium text-slate-600">Demo accounts</p>
+        <div className="mt-6 rounded-lg bg-surface-2 p-3 text-xs text-muted">
+          <p className="font-medium text-muted">Demo accounts</p>
           <p>instructor@demo.com / password123</p>
           <p>student@demo.com / password123</p>
         </div>

@@ -85,7 +85,7 @@ export function CourseEditor() {
 
   if (isLoading) return <Spinner />;
   if (!course)
-    return <p className="text-center text-slate-400">Not found.</p>;
+    return <p className="text-center text-faint">Not found.</p>;
 
   const published = course.status === "published";
 
@@ -94,7 +94,7 @@ export function CourseEditor() {
       <div className="flex items-center justify-between">
         <Link
           to="/instructor"
-          className="text-sm text-slate-500 hover:text-brand-dark"
+          className="text-sm text-muted hover:text-brand"
         >
           ← Dashboard
         </Link>
@@ -142,7 +142,7 @@ export function CourseEditor() {
               setMeta({ ...meta, category_id: e.target.value })
             }
           >
-            <option value="">— none —</option>
+            <option value="">No category</option>
             {categories?.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
@@ -151,7 +151,7 @@ export function CourseEditor() {
           </Select>
         </Field>
         {saveMeta.isError && (
-          <p className="text-sm text-red-600">
+          <p className="text-sm text-danger">
             {apiError(saveMeta.error)}
           </p>
         )}
@@ -169,10 +169,10 @@ export function CourseEditor() {
           {course.lessons.map((l, i) => (
             <div
               key={l.id}
-              className="flex items-center justify-between rounded-lg border border-slate-200 p-3"
+              className="flex items-center justify-between rounded-lg border border-border p-3"
             >
               <span className="text-sm">
-                <span className="text-slate-400">{i + 1}.</span>{" "}
+                <span className="text-faint">{i + 1}.</span>{" "}
                 {l.title}{" "}
                 {l.has_quiz && <Badge tone="sky">quiz</Badge>}
               </span>
@@ -192,11 +192,11 @@ export function CourseEditor() {
             </div>
           ))}
           {course.lessons.length === 0 && (
-            <p className="text-sm text-slate-400">No lessons yet.</p>
+            <p className="text-sm text-faint">No lessons yet.</p>
           )}
         </div>
 
-        <div className="space-y-3 rounded-lg bg-slate-50 p-4">
+        <div className="space-y-3 rounded-lg bg-surface-2 p-4">
           <p className="text-sm font-medium">Add a lesson</p>
           <Input
             placeholder="Lesson title"
@@ -207,10 +207,10 @@ export function CourseEditor() {
             ref={fileRef}
             type="file"
             accept="application/pdf"
-            className="block w-full text-sm text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-brand file:px-4 file:py-2 file:text-white"
+            className="block w-full text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-brand file:px-4 file:py-2 file:text-white"
           />
           {addLesson.isError && (
-            <p className="text-sm text-red-600">
+            <p className="text-sm text-danger">
               {apiError(addLesson.error, "Upload failed")}
             </p>
           )}
@@ -226,7 +226,7 @@ export function CourseEditor() {
       <Card className="flex items-center justify-between p-6">
         <div>
           <h2 className="text-lg font-semibold">Final exam</h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted">
             Students must pass this to earn a certificate.
           </p>
         </div>

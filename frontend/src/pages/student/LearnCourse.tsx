@@ -28,13 +28,13 @@ function PdfViewer({ lessonId }: { lessonId: number }) {
 
   if (error)
     return (
-      <div className="flex h-[600px] items-center justify-center text-slate-400">
+      <div className="flex h-[600px] items-center justify-center text-faint">
         Could not load PDF.
       </div>
     );
   if (!url)
     return (
-      <div className="flex h-[600px] items-center justify-center text-slate-400">
+      <div className="flex h-[600px] items-center justify-center text-faint">
         Loading PDF…
       </div>
     );
@@ -42,7 +42,7 @@ function PdfViewer({ lessonId }: { lessonId: number }) {
     <iframe
       title="lesson"
       src={url}
-      className="h-[600px] w-full rounded-lg border border-slate-200"
+      className="h-[600px] w-full rounded-lg border border-border"
     />
   );
 }
@@ -75,11 +75,11 @@ export function LearnCourse() {
 
   if (isLoading) return <Spinner />;
   if (!course)
-    return <p className="text-center text-slate-400">Not found.</p>;
+    return <p className="text-center text-faint">Not found.</p>;
   if (!course.is_enrolled)
     return (
       <Card className="p-10 text-center">
-        <p className="text-slate-500">Enroll to access this course.</p>
+        <p className="text-muted">Enroll to access this course.</p>
         <Link to={`/courses/${slug}`} className="mt-3 inline-block">
           <Button>View course</Button>
         </Link>
@@ -93,11 +93,11 @@ export function LearnCourse() {
       <aside className="space-y-2">
         <Link
           to={`/courses/${slug}`}
-          className="text-sm text-slate-500 hover:text-brand-dark"
+          className="text-sm text-muted hover:text-brand"
         >
           ← {course.title}
         </Link>
-        <Card className="divide-y divide-slate-100">
+        <Card className="divide-y divide-border">
           {course.lessons.map((l, i) => (
             <button
               key={l.id}
@@ -106,11 +106,11 @@ export function LearnCourse() {
               }
               className={`flex w-full items-center gap-2 px-4 py-3 text-left text-sm ${
                 l.id === activeId
-                  ? "bg-sky-50 font-medium text-brand-dark"
-                  : "hover:bg-slate-50"
+                  ? "bg-brand-soft font-medium text-brand"
+                  : "hover:bg-surface-2"
               }`}
             >
-              <span className="text-xs text-slate-400">{i + 1}.</span>
+              <span className="text-xs text-faint">{i + 1}.</span>
               <span className="flex-1">{l.title}</span>
               {l.has_quiz && <Badge tone="sky">Q</Badge>}
             </button>
@@ -118,7 +118,7 @@ export function LearnCourse() {
           {course.has_final_quiz && course.final_quiz_id && (
             <Link
               to={`/quiz/${course.final_quiz_id}`}
-              className="block px-4 py-3 text-sm font-medium text-brand-dark hover:bg-slate-50"
+              className="block px-4 py-3 text-sm font-medium text-brand hover:bg-surface-2"
             >
               🏆 Final Exam
             </Link>
@@ -145,7 +145,7 @@ export function LearnCourse() {
               <Card className="flex items-center justify-between p-5">
                 <div>
                   <p className="font-medium">Practice quiz</p>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-muted">
                     Test what you learned in this lesson.
                   </p>
                 </div>
@@ -156,7 +156,7 @@ export function LearnCourse() {
             )}
           </>
         ) : (
-          <p className="text-slate-400">Select a lesson.</p>
+          <p className="text-faint">Select a lesson.</p>
         )}
       </section>
     </div>

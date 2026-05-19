@@ -19,7 +19,7 @@ export function MyLearning() {
 
       {!data || data.length === 0 ? (
         <Card className="p-10 text-center">
-          <p className="text-slate-500">
+          <p className="text-muted">
             You haven’t enrolled in any courses yet.
           </p>
           <Link to="/" className="mt-3 inline-block">
@@ -37,7 +37,7 @@ export function MyLearning() {
                     <h3 className="text-lg font-semibold">
                       {e.course.title}
                     </h3>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-faint">
                       {e.course.instructor_name}
                     </p>
                   </div>
@@ -49,7 +49,7 @@ export function MyLearning() {
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex justify-between text-xs text-slate-500">
+                  <div className="flex justify-between text-xs text-muted">
                     <span>
                       {e.progress.viewed}/{e.progress.total} lessons
                     </span>

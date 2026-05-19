@@ -10,6 +10,7 @@ import { LearnCourse } from "./pages/student/LearnCourse";
 import { QuizPage } from "./pages/student/QuizPage";
 import { Certificates } from "./pages/student/Certificates";
 import { InstructorDashboard } from "./pages/instructor/Dashboard";
+import { CourseWizard } from "./pages/instructor/CourseWizard";
 import { CourseEditor } from "./pages/instructor/CourseEditor";
 import { QuizBuilder } from "./pages/instructor/QuizBuilder";
 
@@ -68,6 +69,14 @@ export function AppRoutes() {
           element={
             <ProtectedRoute role="instructor">
               <InstructorDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="instructor/courses/new"
+          element={
+            <ProtectedRoute role="instructor">
+              <CourseWizard />
             </ProtectedRoute>
           }
         />

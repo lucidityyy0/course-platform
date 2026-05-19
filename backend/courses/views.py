@@ -60,6 +60,7 @@ class PublicCourseListView(generics.ListCreateAPIView):
 class InstructorCourseListView(generics.ListAPIView):
     serializer_class = CourseListSerializer
     permission_classes = [IsInstructor]
+    pagination_class = None
 
     def get_queryset(self):
         return (

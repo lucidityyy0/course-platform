@@ -121,7 +121,7 @@ export function QuizBuilder() {
     <div className="mx-auto max-w-2xl space-y-5">
       <Link
         to={slug ? `/instructor/courses/${slug}` : "/instructor"}
-        className="text-sm text-slate-500 hover:text-brand-dark"
+        className="text-sm text-muted hover:text-brand"
       >
         ← Back
       </Link>
@@ -177,7 +177,7 @@ export function QuizBuilder() {
             <span className="font-medium">Question {qi + 1}</span>
             {quiz.questions.length > 1 && (
               <button
-                className="text-xs text-red-600"
+                className="text-xs text-danger"
                 onClick={() =>
                   setQuiz((s) => ({
                     ...s,
@@ -247,7 +247,7 @@ export function QuizBuilder() {
                 {q.question_type !== "truefalse" &&
                   q.choices.length > 2 && (
                     <button
-                      className="text-xs text-red-600"
+                      className="text-xs text-danger"
                       onClick={() =>
                         patchQuestion(qi, {
                           choices: q.choices.filter(
@@ -263,7 +263,7 @@ export function QuizBuilder() {
             ))}
             {q.question_type !== "truefalse" && (
               <button
-                className="text-xs font-medium text-brand-dark"
+                className="text-xs font-medium text-brand"
                 onClick={() =>
                   patchQuestion(qi, {
                     choices: [
@@ -303,7 +303,7 @@ export function QuizBuilder() {
         </Button>
       </div>
       {save.isError && (
-        <p className="text-sm text-red-600">{apiError(save.error)}</p>
+        <p className="text-sm text-danger">{apiError(save.error)}</p>
       )}
     </div>
   );

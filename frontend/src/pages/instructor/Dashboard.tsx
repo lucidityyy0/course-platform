@@ -1,114 +1,110 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { api, apiError } from "../../api/client";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { api } from "../../api/client";
 import type { CourseSummary } from "../../api/types";
 import {
   Badge,
   Button,
   Card,
-  Field,
-  Input,
-  Spinner,
-  Textarea,
+  Skeleton,
+  Stagger,
+  StaggerItem,
 } from "../../components/ui";
 
 export function InstructorDashboard() {
-  const qc = useQueryClient();
-  const navigate = useNavigate();
-  const [showForm, setShowForm] = useState(false);
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-
   const { data, isLoading } = useQuery({
     queryKey: ["instructor-courses"],
     queryFn: async () =>
       (await api.get<CourseSummary[]>("/api/instructor/courses/")).data,
   });
 
-  const create = useMutation({
-    mutationFn: async () =>
-      (
-        await api.post<CourseSummary>("/api/courses/", {
-          title,
-          description,
-        })
-      ).data,
-    onSuccess: (course) => {
-      qc.invalidateQueries({ queryKey: ["instructor-courses"] });
-      navigate(`/instructor/courses/${course.slug}`);
-    },
-  });
-
-  if (isLoading) return <Spinner />;
+  const published = data?.filter((c) => c.status === "published").length ?? 0;
+  const lessons =
+    data?.reduce((sum, c) => sum + c.lesson_count, 0) ?? 0;
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Instructor Dashboard</h1>
-        <Button onClick={() => setShowForm((s) => !s)}>
-          {showForm ? "Cancel" : "+ New course"}
-        </Button>
+      <div className="rounded-2xl border border-border bg-surface p-8 shadow-card">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight">
+              Instructor Dashboard
+            </h1>
+            <p className="mt-1 text-muted">
+              Build, publish, and manage your courses.
+            </p>
+          </div>
+          <Link to="/instructor/courses/new">
+            <Button>+ New course</Button>
+          </Link>
+        </div>
+
+        {data && data.length > 0 && (
+          <div className="mt-6 grid grid-cols-3 gap-4">
+            {[
+              { label: "Courses", value: data.length },
+              { label: "Published", value: published },
+              { label: "Total lessons", value: lessons },
+            ].map((s) => (
+              <div
+                key={s.label}
+                className="rounded-xl border border-border bg-surface-2 p-4"
+              >
+                <p className="text-2xl font-bold">{s.value}</p>
+                <p className="text-xs text-muted">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {showForm && (
-        <Card className="space-y-4 p-6">
-          <Field label="Course title">
-            <Input
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Intro to TypeScript"
-            />
-          </Field>
-          <Field label="Description">
-            <Textarea
-              rows={3}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-            />
-          </Field>
-          {create.isError && (
-            <p className="text-sm text-red-600">
-              {apiError(create.error)}
-            </p>
-          )}
-          <Button
-            onClick={() => create.mutate()}
-            disabled={!title || create.isPending}
-          >
-            {create.isPending ? "Creating…" : "Create draft"}
-          </Button>
-        </Card>
-      )}
-
-      {!data || data.length === 0 ? (
-        <Card className="p-10 text-center text-slate-500">
-          No courses yet. Create your first course above.
-        </Card>
-      ) : (
+      {isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2">
-          {data.map((c) => (
-            <Card key={c.id} className="space-y-3 p-6">
-              <div className="flex items-start justify-between">
-                <h3 className="text-lg font-semibold">{c.title}</h3>
-                <Badge tone={c.status === "published" ? "green" : "amber"}>
-                  {c.status}
-                </Badge>
-              </div>
-              <p className="line-clamp-2 text-sm text-slate-500">
-                {c.description || "No description."}
-              </p>
-              <p className="text-xs text-slate-400">
-                {c.lesson_count} lessons
-              </p>
-              <Link to={`/instructor/courses/${c.slug}`}>
-                <Button variant="outline" className="w-full">
-                  Manage
-                </Button>
-              </Link>
-            </Card>
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-44" />
           ))}
         </div>
+      ) : !data || data.length === 0 ? (
+        <Card className="p-12 text-center">
+          <p className="text-lg font-semibold">No courses yet</p>
+          <p className="mt-1 text-sm text-muted">
+            Create your first course to get started.
+          </p>
+          <Link
+            to="/instructor/courses/new"
+            className="mt-4 inline-block"
+          >
+            <Button>+ Create a course</Button>
+          </Link>
+        </Card>
+      ) : (
+        <Stagger className="grid gap-4 sm:grid-cols-2">
+          {data.map((c) => (
+            <StaggerItem key={c.id}>
+              <Card interactive className="h-full space-y-3 p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-lg font-semibold">{c.title}</h3>
+                  <Badge
+                    tone={c.status === "published" ? "green" : "amber"}
+                  >
+                    {c.status}
+                  </Badge>
+                </div>
+                <p className="line-clamp-2 text-sm text-muted">
+                  {c.description || "No description."}
+                </p>
+                <p className="text-xs text-faint">
+                  {c.lesson_count} lessons
+                </p>
+                <Link to={`/instructor/courses/${c.slug}`}>
+                  <Button variant="outline" className="w-full">
+                    Manage
+                  </Button>
+                </Link>
+              </Card>
+            </StaggerItem>
+          ))}
+        </Stagger>
       )}
     </div>
   );

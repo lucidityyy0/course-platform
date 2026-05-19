@@ -3,7 +3,16 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../api/client";
 import type { Category, CourseSummary, Paginated } from "../../api/types";
-import { Badge, Card, Input, Select, Spinner } from "../../components/ui";
+import {
+  Badge,
+  Card,
+  Input,
+  Select,
+  Skeleton,
+  Stagger,
+  StaggerItem,
+} from "../../components/ui";
+import { CourseIcon } from "../../components/CourseIcon";
 
 export function Catalog() {
   const [search, setSearch] = useState("");
@@ -31,10 +40,13 @@ export function Catalog() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">Explore courses</h1>
-        <p className="mt-1 text-slate-500">
-          Learn something new — enroll, study, and earn a certificate.
+      <div className="rounded-2xl border border-border bg-surface p-8 shadow-card">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          Explore courses
+        </h1>
+        <p className="mt-2 max-w-xl text-muted">
+          Learn something new. Enroll, study, and earn a certificate at
+          your own pace.
         </p>
       </div>
 
@@ -60,38 +72,51 @@ export function Catalog() {
       </div>
 
       {isLoading ? (
-        <Spinner />
-      ) : !data || data.results.length === 0 ? (
-        <p className="py-16 text-center text-slate-400">
-          No courses found.
-        </p>
-      ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {data.results.map((course) => (
-            <Link key={course.id} to={`/courses/${course.slug}`}>
-              <Card className="flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md">
-                <div className="flex h-32 items-center justify-center bg-gradient-to-br from-sky-500 to-brand-dark text-3xl font-bold text-white">
-                  {course.title.slice(0, 1)}
-                </div>
-                <div className="flex flex-1 flex-col gap-2 p-5">
-                  <div className="flex items-center gap-2">
-                    {course.category && (
-                      <Badge tone="sky">{course.category.name}</Badge>
-                    )}
-                    <Badge>{course.lesson_count} lessons</Badge>
-                  </div>
-                  <h3 className="text-lg font-semibold">{course.title}</h3>
-                  <p className="line-clamp-2 flex-1 text-sm text-slate-500">
-                    {course.description}
-                  </p>
-                  <p className="text-xs text-slate-400">
-                    By {course.instructor_name}
-                  </p>
-                </div>
-              </Card>
-            </Link>
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Skeleton key={i} className="h-64" />
           ))}
         </div>
+      ) : !data || data.results.length === 0 ? (
+        <p className="py-16 text-center text-faint">No courses found.</p>
+      ) : (
+        <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {data.results.map((course) => (
+            <StaggerItem key={course.id}>
+              <Link to={`/courses/${course.slug}`} className="block h-full">
+                <Card
+                  interactive
+                  className="flex h-full flex-col overflow-hidden"
+                >
+                  <CourseIcon
+                    title={course.title}
+                    category={course.category?.name}
+                    thumbnail={course.thumbnail}
+                    className="h-32 w-full"
+                    iconSize={44}
+                  />
+                  <div className="flex flex-1 flex-col gap-2 p-5">
+                    <div className="flex items-center gap-2">
+                      {course.category && (
+                        <Badge tone="sky">{course.category.name}</Badge>
+                      )}
+                      <Badge>{course.lesson_count} lessons</Badge>
+                    </div>
+                    <h3 className="text-lg font-semibold">
+                      {course.title}
+                    </h3>
+                    <p className="line-clamp-2 flex-1 text-sm text-muted">
+                      {course.description}
+                    </p>
+                    <p className="text-xs text-faint">
+                      By {course.instructor_name}
+                    </p>
+                  </div>
+                </Card>
+              </Link>
+            </StaggerItem>
+          ))}
+        </Stagger>
       )}
     </div>
   );

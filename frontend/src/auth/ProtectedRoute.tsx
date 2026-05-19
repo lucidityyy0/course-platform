@@ -15,7 +15,7 @@ export function ProtectedRoute({
 
   if (loading) {
     return (
-      <div className="flex h-64 items-center justify-center text-slate-400">
+      <div className="flex h-64 items-center justify-center text-faint">
         Loading…
       </div>
     );

@@ -28,25 +28,23 @@ export function Certificates() {
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">My Certificates</h1>
       {!data || data.length === 0 ? (
-        <Card className="p-10 text-center text-slate-500">
+        <Card className="p-10 text-center text-muted">
           Complete a course’s final exam to earn a certificate.
         </Card>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2">
           {data.map((c) => (
             <Card key={c.id} className="space-y-3 p-6">
-              <div className="rounded-lg bg-gradient-to-br from-slate-900 to-slate-700 p-6 text-center text-white">
-                <p className="text-xs uppercase tracking-widest text-sky-300">
+              <div className="rounded-lg border border-border bg-brand p-6 text-center text-brand-fg">
+                <p className="text-xs uppercase tracking-widest opacity-80">
                   Certificate of Completion
                 </p>
-                <p className="mt-2 text-lg font-bold">
+                <p className="mt-2 text-lg font-semibold">
                   {c.student_name}
                 </p>
-                <p className="text-sm text-slate-300">
-                  {c.course_title}
-                </p>
+                <p className="text-sm opacity-90">{c.course_title}</p>
               </div>
-              <div className="flex items-center justify-between text-xs text-slate-400">
+              <div className="flex items-center justify-between text-xs text-faint">
                 <span>
                   Issued{" "}
                   {new Date(c.issued_at).toLocaleDateString()}
