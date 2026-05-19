@@ -39,6 +39,10 @@ class User(AbstractUser):
     role = models.CharField(
         max_length=20, choices=Role.choices, default=Role.STUDENT
     )
+    headline = models.CharField(max_length=200, blank=True)
+    bio = models.TextField(blank=True)
+    organization = models.CharField(max_length=150, blank=True)
+    avatar_url = models.URLField(max_length=500, blank=True)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["full_name"]

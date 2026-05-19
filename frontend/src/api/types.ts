@@ -13,17 +13,36 @@ export interface Category {
   slug: string;
 }
 
+export type CourseLevel = "beginner" | "intermediate" | "advanced";
+
 export interface CourseSummary {
   id: number;
   title: string;
+  subtitle: string;
   slug: string;
   description: string;
+  level: CourseLevel;
+  estimated_hours: number;
+  language: string;
+  image_url: string;
   category: Category | null;
   thumbnail: string | null;
   status: "draft" | "published";
   instructor_name: string;
   lesson_count: number;
+  enrolled_count: number;
   created_at: string;
+}
+
+export interface Instructor {
+  id: number;
+  name: string;
+  headline: string;
+  bio: string;
+  organization: string;
+  avatar_url: string;
+  course_count: number;
+  learner_count: number;
 }
 
 export interface Lesson {
@@ -36,7 +55,12 @@ export interface Lesson {
 }
 
 export interface CourseDetail extends CourseSummary {
+  long_description: string;
+  what_you_will_learn: string[];
+  skills: string[];
+  prerequisites: string;
   lessons: Lesson[];
+  instructor: Instructor;
   has_final_quiz: boolean;
   final_quiz_id: number | null;
   is_enrolled: boolean;

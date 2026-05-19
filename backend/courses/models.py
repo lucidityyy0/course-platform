@@ -25,14 +25,30 @@ class Course(models.Model):
         DRAFT = "draft", "Draft"
         PUBLISHED = "published", "Published"
 
+    class Level(models.TextChoices):
+        BEGINNER = "beginner", "Beginner"
+        INTERMEDIATE = "intermediate", "Intermediate"
+        ADVANCED = "advanced", "Advanced"
+
     instructor = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="courses",
     )
     title = models.CharField(max_length=200)
+    subtitle = models.CharField(max_length=300, blank=True)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     description = models.TextField(blank=True)
+    long_description = models.TextField(blank=True)
+    level = models.CharField(
+        max_length=20, choices=Level.choices, default=Level.BEGINNER
+    )
+    estimated_hours = models.PositiveIntegerField(default=0)
+    language = models.CharField(max_length=50, default="English")
+    image_url = models.URLField(max_length=500, blank=True)
+    what_you_will_learn = models.JSONField(default=list, blank=True)
+    skills = models.JSONField(default=list, blank=True)
+    prerequisites = models.TextField(blank=True)
     category = models.ForeignKey(
         Category,
         on_delete=models.SET_NULL,

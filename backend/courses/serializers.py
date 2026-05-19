@@ -1,12 +1,43 @@
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
 from .models import Category, Course, Enrollment, Lesson, LessonProgress
+
+User = get_user_model()
 
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
         fields = ["id", "name", "slug"]
+
+
+class InstructorSerializer(serializers.ModelSerializer):
+    name = serializers.SerializerMethodField()
+    course_count = serializers.SerializerMethodField()
+    learner_count = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = [
+            "id",
+            "name",
+            "headline",
+            "bio",
+            "organization",
+            "avatar_url",
+            "course_count",
+            "learner_count",
+        ]
+
+    def get_name(self, obj):
+        return obj.full_name or obj.email
+
+    def get_course_count(self, obj):
+        return obj.courses.filter(status=Course.Status.PUBLISHED).count()
+
+    def get_learner_count(self, obj):
+        return Enrollment.objects.filter(course__instructor=obj).count()
 
 
 class LessonSerializer(serializers.ModelSerializer):
@@ -31,28 +62,39 @@ class CourseListSerializer(serializers.ModelSerializer):
     lesson_count = serializers.IntegerField(
         source="lessons.count", read_only=True
     )
+    enrolled_count = serializers.SerializerMethodField()
 
     class Meta:
         model = Course
         fields = [
             "id",
             "title",
+            "subtitle",
             "slug",
             "description",
+            "level",
+            "estimated_hours",
+            "language",
+            "image_url",
             "category",
             "thumbnail",
             "status",
             "instructor_name",
             "lesson_count",
+            "enrolled_count",
             "created_at",
         ]
 
     def get_instructor_name(self, obj):
         return obj.instructor.full_name or obj.instructor.email
 
+    def get_enrolled_count(self, obj):
+        return obj.enrollments.count()
+
 
 class CourseDetailSerializer(CourseListSerializer):
     lessons = LessonSerializer(many=True, read_only=True)
+    instructor = InstructorSerializer(read_only=True)
     has_final_quiz = serializers.SerializerMethodField()
     final_quiz_id = serializers.SerializerMethodField()
     is_enrolled = serializers.SerializerMethodField()
@@ -60,7 +102,12 @@ class CourseDetailSerializer(CourseListSerializer):
 
     class Meta(CourseListSerializer.Meta):
         fields = CourseListSerializer.Meta.fields + [
+            "long_description",
+            "what_you_will_learn",
+            "skills",
+            "prerequisites",
             "lessons",
+            "instructor",
             "has_final_quiz",
             "final_quiz_id",
             "is_enrolled",
@@ -105,8 +152,17 @@ class CourseWriteSerializer(serializers.ModelSerializer):
         fields = [
             "id",
             "title",
+            "subtitle",
             "slug",
             "description",
+            "long_description",
+            "level",
+            "estimated_hours",
+            "language",
+            "image_url",
+            "what_you_will_learn",
+            "skills",
+            "prerequisites",
             "category_id",
             "thumbnail",
             "status",
