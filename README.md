@@ -115,6 +115,24 @@ client transparently refreshes expired access tokens.
 
 ---
 
+## Push to GitHub
+
+The repo is already initialized with a safe `.gitignore` (no venv, database,
+uploaded media, `node_modules`, or `.env` files are ever tracked — only
+`*.env.example` templates are). To publish:
+
+```bash
+gh repo create course-platform --public --source=. --push
+# or, manually:
+git remote add origin git@github.com:<you>/course-platform.git
+git push -u origin main
+```
+
+After cloning fresh, follow the **Backend** and **Frontend** steps above.
+`SECRET_KEY` and `DEBUG` can be overridden via `backend/.env`
+(see `backend/.env.example`); the committed defaults are insecure dev-only
+values intended purely for a local run.
+
 ## Notes
 
 - Uploaded PDFs and generated certificates live under `backend/media/`
