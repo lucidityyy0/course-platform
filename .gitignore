@@ -1,0 +1,50 @@
+# ───────────────────────── Python / Django ─────────────────────────
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Local database (never commit data)
+*.sqlite3
+*.sqlite3-journal
+backend/db.sqlite3
+
+# Uploaded files & generated certificates (keep the folder, not its contents)
+backend/media/*
+!backend/media/.gitkeep
+
+# Test / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# ───────────────────────── Node / Vite ─────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+*.local
+
+# ───────────────────────── Secrets / env ─────────────────────────
+# Ignore every real .env; the committed templates end in .example
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# ───────────────────────── Editors / OS ─────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs
+*.log
